@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp \"ai_portfolio.html\" \"index.html\")",
+      "Bash(cp \"הקלטה מהירה לתיק עבודות.mp4\" \"verticrop_demo.mp4\")",
+      "Bash(cp \"הקלטה מהירה לתיק עבודות_2.mp4\" \"vea_demo.mp4\")"
+    ]
+  }
+}

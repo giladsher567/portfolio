@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גלעד — תיק עבודות</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Heebo:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper: #FAF7F0;
+  --paper-dark: #EDE8DC;
+  --ink: #1E1208;
+  --ink-mid: #5C4A32;
+  --ink-light: #9C8870;
+  --rule: #C8B99A;
+  --shadow: rgba(30,18,8,0.13);
+  --stripe-1: #2E4A7A;
+  --stripe-2: #3D6B8A;
+  --stripe-3: #8B3A2A;
+  --stripe-4: #7A4A20;
+  --stripe-5: #2A5C3A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: #BDB49E;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(140,120,90,0.12) 27px, rgba(140,120,90,0.12) 28px);
+  min-height: 100vh;
+  padding: 48px 24px 80px;
+}
+
+/* ── OUTER WRAPPER ── */
+.folder-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ── TABS ROW ── */
+.tabs-col {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  padding-right: 0;
+  padding-left: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.tab {
+  position: relative;
+  padding: 9px 22px 13px;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  border: 1.5px solid rgba(0,0,0,0.16);
+  border-bottom: none;
+  background: var(--paper);
+  color: var(--ink-mid);
+  text-decoration: none;
+  display: inline-block;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  top: 2px;
+  margin-left: -2px;
+  transition: top 0.1s, background 0.1s;
+  box-shadow: -1px -2px 5px rgba(0,0,0,0.08), 1px -2px 5px rgba(0,0,0,0.05);
+  overflow: visible;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* No right stripe */
+.tab::after { display: none; }
+
+/* Stacked pages — neutral paper color, colored shadow on outermost peek */
+.tab::before { display: none; }
+
+.tab:nth-child(1) { box-shadow: -8px 2px 0 -2px var(--stripe-1), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(2) { box-shadow: -8px 2px 0 -2px var(--stripe-2), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(3) { box-shadow: -8px 2px 0 -2px var(--stripe-3), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(4) { box-shadow: -8px 2px 0 -2px var(--stripe-4), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(5) { box-shadow: -8px 2px 0 -2px var(--stripe-5), -1px -2px 5px rgba(0,0,0,0.08); }
+
+
+
+/* "Extra pages" stacked behind each tab — going leftward */
+.tab::before {
+  content: '';
+  position: absolute;
+  top: 5px; left: -6px; right: 4px; bottom: -3px;
+  background: #D8CEBC;
+  border: 1px solid rgba(0,0,0,0.11);
+  border-radius: 6px 6px 0 0;
+  z-index: -1;
+  box-shadow: -3px 0 0 #CBBFA9, -6px 0 0 #BFB39E;
+}
+
+.tab:hover {
+  background: #F2EAD8;
+  color: var(--ink);
+  top: 0;
+  z-index: 2;
+}
+
+.tab.active {
+  background: var(--paper);
+  color: var(--ink);
+  top: 0;
+  border-color: rgba(0,0,0,0.2);
+  z-index: 3;
+  padding-bottom: 15px;
+}
+
+/* ── DOCUMENT ── */
+.document {
+  background: var(--paper);
+  border: 1.5px solid rgba(0,0,0,0.18);
+  border-radius: 0 4px 4px 4px;
+  position: relative;
+  z-index: 10;
+  box-shadow:
+    3px 3px 0 #C4BAA8,
+    6px 6px 0 #B8AE9C,
+    9px 9px 0 #ADA390,
+    0 16px 48px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* Margin line */
+.document::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 28px; bottom: 0;
+  width: 1.5px;
+  background: rgba(180,100,90,0.2);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── PAGES ── */
+.page {
+  display: none;
+  padding: 52px 52px 56px 60px;
+  min-height: 640px;
+  position: relative;
+  z-index: 1;
+}
+.page.active { display: block; }
+
+/* ── SHARED TYPOGRAPHY ── */
+.page-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  margin-bottom: 32px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.rule {
+  border: none;
+  border-top: 1.5px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+/* ── COVER ── */
+.cover-cols {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.cover-lead {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--ink-mid);
+  flex: 1;
+}
+.cover-lead strong { color: var(--ink); }
+
+.stamp {
+  display: inline-block;
+  border: 3px solid rgba(139,58,42,0.45);
+  color: rgba(139,58,42,0.45);
+  border-radius: 3px;
+  padding: 14px 22px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  transform: rotate(-2.5deg);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-shadow: 1px 1px 0 rgba(139,58,42,0.08);
+  flex-shrink: 0;
+  filter: blur(0.3px);
+  margin-top: 40px;
+}
+.stamp small {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  font-weight: 400;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 36px;
+}
+
+.about-item {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.about-item:nth-last-child(-n+2) { border-bottom: none; margin-bottom: 0; }
+
+/* extra spacing for first two items */
+.about-item:nth-child(1),
+.about-item:nth-child(2) {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+}
+
+.about-item-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--stripe-1);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.about-item p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-mid);
+}
+.about-item p strong { color: var(--ink); }
+
+/* ── PROJECT PAGES ── */
+.proj-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.proj-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--rule);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.proj-category {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+
+.proj-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.proj-tagline {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  margin-top: 5px;
+  font-style: italic;
+}
+
+.proj-desc {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--ink-mid);
+  max-width: 520px;
+}
+.proj-desc strong { color: var(--ink); }
+.proj-desc p + p { margin-top: 14px; }
+
+/* LINK BOX */
+.link-box {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 380px;
+}
+.link-box-label {
+  background: var(--paper-dark);
+  border-bottom: 1px solid var(--rule);
+  padding: 5px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.link-box a {
+  display: block;
+  padding: 9px 12px;
+  color: var(--stripe-1);
+  text-decoration: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.76rem;
+  word-break: break-all;
+}
+.link-box a:hover { background: var(--paper-dark); }
+
+/* CREDENTIALS */
+.creds-box {
+  margin-top: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 380px;
+}
+.creds-box-label {
+  background: var(--paper-dark);
+  border-bottom: 1px solid var(--rule);
+  padding: 5px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.creds-row {
+  display: flex;
+  padding: 9px 12px;
+  gap: 28px;
+}
+.cred-item {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--ink);
+}
+.cred-item span {
+  color: var(--ink-light);
+  font-size: 0.62rem;
+  display: block;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── PAGE FOOTER ── */
+.page-footer {
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+}
+.page-footer span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-light);
+}
+</style>
+</head>
+<body>
+<div class="folder-wrap">
+
+  <!-- TABS -->
+  <div class="tabs-col">
+    <a class="tab active" href="#" onclick="return showPage('cover',this)">פתיח</a>
+    <a class="tab" href="#" onclick="return showPage('about',this)">רקע</a>
+    <a class="tab" href="#" onclick="return showPage('vea',this)">VEA</a>
+    <a class="tab" href="#" onclick="return showPage('verticrop',this)">VertiCrop</a>
+    <a class="tab" href="#" onclick="return showPage('gadot',this)">גדות</a>
+  </div>
+
+  <!-- DOCUMENT -->
+  <div class="document">
+
+    <!-- COVER -->
+    <div class="page active" id="page-cover">
+      <div class="page-eyebrow">תיק עבודות</div>
+      <div class="page-title">מפתח עצמאי,<br>מומחה לשימושים בבינה מלאכותית</div>
+      <div class="page-subtitle">לומד מהר, מעמיק וסקרן, בעל יכולות מערכתיות והבנת תהליכים מורכבים</div>
+      <hr class="rule">
+
+      <div class="cover-cols">
+        <div class="cover-lead">
+          הפרויקטים בתיק זה נבנו כדי לפתור בעיה אמיתית.
+          <br><br>
+          הגישה היא תמיד מהצד של המשתמש: איך זה יעזור ומה תהיה החוויה.
+        </div>
+        <div class="stamp">
+          <small>סטטוס</small>
+          מחפש עבודה
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>1 / 5</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page" id="page-about">
+      <div class="page-eyebrow">קצת עלי</div>
+      <div class="page-title">הרקע שלי</div>
+      <div class="page-subtitle">הגעתי מתחום אחר לגמרי, וזה בדיוק מה שמייחד אותי</div>
+      <hr class="rule">
+
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="about-item-label">רקע מקצועי</div>
+          <p>הגעתי מעולם <strong>הקולנוע</strong>, תחום שמלמד לחשוב יצירתי, לעבוד בצוות בתוך מסגרת ברורה ולהביא פרויקטים מקצה לקצה.</p>
+        </div>
+        <div class="about-item">
+          <div class="about-item-label">הדרך לבינה מלאכותית</div>
+          <p>גיליתי את עולם הבינה המלאכותית <strong>באובססיה</strong>. התחלתי לבנות, שברתי, תיקנתי ופיתחתי חוש טכני עמוק דרך עשייה מתמדת.</p>
+        </div>
+        <div class="about-item">
+          <div class="about-item-label">למידה עצמאית</div>
+          <p>כל מערכת בתיק זה <strong>נבנתה מאפס</strong>, ללא קורסים פורמליים. רק סקרנות, חיפוש, ניסוי וטעייה.</p>
+        </div>
+        <div class="about-item">
+          <div class="about-item-label">מה אני מביא</div>
+          <p><strong>מבט של מי שמכיר את הצד העסקי</strong>, מזהה צרכים אמיתיים ומתרגם אותם לפתרונות שאנשים רגילים יכולים להשתמש בהם.</p>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>2 / 5</span>
+      </div>
+    </div>
+
+    <!-- VEA -->
+    <div class="page" id="page-vea">
+      <div class="page-eyebrow">פרויקט 01</div>
+      <hr class="rule">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div>
+          <div class="proj-category">עריכת וידאו · למידת מכונה · ארגונים</div>
+          <div class="proj-name">VEA · עוזר עריכה חכם</div>
+          <div class="proj-tagline">בתהליכי הטמעה ראשוניים אצל התוכניות "מסטר שף" ו"מה שתגידו"</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        <p>מערכת שמאפשרת לאנשי הפקה למצוא רגעים ספציפיים בתוך שעות צילום ארוכות, על פי תמונה של מוצר, פנים או אובייקט. מחזירה קובץ עריכה מוכן לייבוא ישיר לתוכנה.</p>
+        <p>האפליקציה כוללת <strong>מודלים מורכבים של למידת מכונה</strong>, מערכת כניסות משתמשים עם אבטחת מידע, וארכיטקטורה שמנצלת משאבי מחשוב במקביל עם ניתוב חכם בצד השרת.</p>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קישור</div>
+        <a href="https://vea-app.sharedvisionai.org/login" target="_blank">vea-app.sharedvisionai.org</a>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">הדגמה</div>
+        <a href="#" onclick="return showPage('vea-video', null)">צפייה בסרטון הדגמה ←</a>
+      </div>
+      <div class="creds-box">
+        <div class="creds-box-label">כניסה לניסיון</div>
+        <div class="creds-row">
+          <div class="cred-item"><span>משתמש</span>testuser</div>
+          <div class="cred-item"><span>סיסמה</span>12345678</div>
+        </div>
+      </div>
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>3 / 5</span>
+      </div>
+    </div>
+
+    <!-- VERTICROP -->
+    <div class="page" id="page-verticrop">
+      <div class="page-eyebrow">פרויקט 02</div>
+      <hr class="rule">
+      <div class="proj-header">
+        <div class="proj-num">02</div>
+        <div>
+          <div class="proj-category">עריכת וידאו · דסקטופ</div>
+          <div class="proj-name">VertiCrop · המרת וידאו לאנכי</div>
+          <div class="proj-tagline">אפליקציית דסקטופ · כרגע בשלבי בטא</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        <p>אפליקציה שמעבירה וידאו מפורמט רוחבי לאנכי תוך שמירה על המיקום הנכון של הפריים, באמצעות <strong>מעקב אחרי דוברים ופנים</strong> ומעקב תנועה חכם.</p>
+        <p>כוללת ייצוא חזרה לתוכנות העריכה בפורמט XML, ממשק נוח לשימוש, וחיבור לאמצעי תשלום. יתרון ייחודי בשוק: <strong>שימוש ללא הגבלת קרדיטים</strong>.</p>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קישור להורדה ובקשת גישת בטא</div>
+        <a href="https://verticrop.sharedvisionai.org/" target="_blank">verticrop.sharedvisionai.org</a>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">הדגמה</div>
+        <a href="#" onclick="return showPage('verticrop-video', null)">צפייה בסרטון הדגמה ←</a>
+      </div>
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>4 / 5</span>
+      </div>
+    </div>
+
+    <!-- GADOT -->
+    <div class="page" id="page-gadot">
+      <div class="page-eyebrow">פרויקט 03</div>
+      <hr class="rule">
+      <div class="proj-header">
+        <div class="proj-num">03</div>
+        <div>
+          <div class="proj-category">מערכת CRM · אוטומציה עסקית · ניהול לקוחות</div>
+          <div class="proj-name">מערכת ניהול לקוחות<br>לגדות כימיקלים</div>
+          <div class="proj-tagline">פרויקט שפותח עבור לקוח</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        <p>מערכת שפותחה עבור גדות כימיקלים, הכוללת טופס קליטת פניות חדשות ולוח בקרה מרכזי לכל הפניות.</p>
+        <p>מחוברת לאוטומציות שמטפלות בכל פנייה: <strong>שליחת מייל אוטומטי</strong> על כל לקוח חדש, העברת פרטים למחלקה הרלוונטית בסימון תיבת בחירה, ותזכורת אוטומטית לאחר 24 שעות ללא מענה.</p>
+        <p>המערכת אינה זמינה לצפייה חיצונית כיוון שהיא מכילה נתוני לקוחות רגישים.</p>
+      </div>
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>5 / 5</span>
+      </div>
+    </div>
+
+    <!-- VEA VIDEO -->
+    <div class="page" id="page-vea-video">
+      <div class="page-eyebrow">הדגמה · VEA</div>
+      <hr class="rule">
+      <div style="margin-bottom: 20px;">
+        <a href="#" onclick="return showPage('vea', document.querySelector('.tab:nth-child(3)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VEA</a>
+      </div>
+      <video controls style="width:100%; border-radius:4px; border:1px solid var(--rule); max-height:420px;">
+        <source src="vea_demo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- VERTICROP VIDEO -->
+    <div class="page" id="page-verticrop-video">
+      <div class="page-eyebrow">הדגמה · VertiCrop</div>
+      <hr class="rule">
+      <div style="margin-bottom: 20px;">
+        <a href="#" onclick="return showPage('verticrop', document.querySelector('.tab:nth-child(4)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VertiCrop</a>
+      </div>
+      <video controls style="width:100%; border-radius:4px; border:1px solid var(--rule); max-height:420px;">
+        <source src="verticrop_demo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+  </div><!-- /document -->
+</div><!-- /folder-wrap -->
+
+<script>
+function showPage(id, tabEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (tabEl) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+  return false;
+}
+</script>
+</body>
+</html>
