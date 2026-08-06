@@ -21,6 +21,8 @@
   --stripe-3: #8B3A2A;
   --stripe-4: #7A4A20;
   --stripe-5: #2A5C3A;
+  --stripe-6: #5C3A5C;
+  --stripe-7: #2A5C5C;
 }
 
 html { scroll-behavior: smooth; }
@@ -44,6 +46,8 @@ body {
 .tabs-col {
   display: flex;
   align-items: flex-end;
+  flex-wrap: wrap;
+  row-gap: 3px;
   gap: 0;
   padding-right: 0;
   padding-left: 16px;
@@ -53,7 +57,7 @@ body {
 
 .tab {
   position: relative;
-  padding: 9px 22px 13px;
+  padding: 9px 18px 13px;
   cursor: pointer;
   border-radius: 6px 6px 0 0;
   border: 1.5px solid rgba(0,0,0,0.16);
@@ -85,6 +89,8 @@ body {
 .tab:nth-child(3) { box-shadow: -8px 2px 0 -2px var(--stripe-3), -1px -2px 5px rgba(0,0,0,0.08); }
 .tab:nth-child(4) { box-shadow: -8px 2px 0 -2px var(--stripe-4), -1px -2px 5px rgba(0,0,0,0.08); }
 .tab:nth-child(5) { box-shadow: -8px 2px 0 -2px var(--stripe-5), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(6) { box-shadow: -8px 2px 0 -2px var(--stripe-6), -1px -2px 5px rgba(0,0,0,0.08); }
+.tab:nth-child(7) { box-shadow: -8px 2px 0 -2px var(--stripe-7), -1px -2px 5px rgba(0,0,0,0.08); }
 
 
 
@@ -405,8 +411,10 @@ body {
   <div class="tabs-col">
     <a class="tab active" href="#" onclick="return showPage('cover',this)">פתיח</a>
     <a class="tab" href="#" onclick="return showPage('about',this)">רקע</a>
+    <a class="tab" href="#" onclick="return showPage('stsiconic',this)">STSICONIC BI</a>
     <a class="tab" href="#" onclick="return showPage('vea',this)">VEA</a>
     <a class="tab" href="#" onclick="return showPage('verticrop',this)">VertiCrop</a>
+    <a class="tab" href="#" onclick="return showPage('allsides',this)">All Sides</a>
     <a class="tab" href="#" onclick="return showPage('gadot',this)">גדות</a>
   </div>
 
@@ -434,7 +442,7 @@ body {
 
       <div class="page-footer">
         <span>תיק עבודות</span>
-        <span>1 / 5</span>
+        <span>1 / 7</span>
       </div>
     </div>
 
@@ -466,16 +474,58 @@ body {
 
       <div class="page-footer">
         <span>תיק עבודות</span>
-        <span>2 / 5</span>
+        <span>2 / 7</span>
+      </div>
+    </div>
+
+    <!-- STSICONIC BI -->
+    <div class="page" id="page-stsiconic">
+      <div class="page-eyebrow">פרויקט 01</div>
+      <hr class="rule">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div>
+          <div class="proj-category">בינה מלאכותית · ניתוח נתונים · BI</div>
+          <div class="proj-name">STSICONIC BI · ניתוח נתונים<br>עם אימות תשובות</div>
+          <div class="proj-tagline">מערכת הדגמה שפותחה עבור חברת STSICONIC</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        <p>מערכת BI שמושכת נתוני שיווק ומכירות ומציגה אותם בלוח בקרה עם מדדים, גרפים וסינון רב־ממדי. מעליה שכבת בינה מלאכותית שמייצרת תובנות ועונה על שאלות בשפה חופשית.</p>
+        <p>הלב של הפרויקט הוא <strong>מנגנון שמונע מה-AI להמציא מספרים</strong>. כל נתון שהמודל מזכיר נתפס לפני שהוא מוצג, מחושב מחדש מהנתונים האמיתיים ומושווה לתשובה. אם יש פער, המערכת מתקנת את עצמה או מסמנת שהטענה לא אומתה. הכלל פשוט: <strong>ה-AI מציע, הקוד פוסק</strong>.</p>
+        <p>כולל סנכרון יומי אוטומטי, התראות על חריגות, ייצוא דוחות, ותגי אימות שמראים למשתמש כמה מהטענות נבדקו מול הנתונים בפועל.</p>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קישור</div>
+        <a href="https://stsiconictest.sharedvisionai.org/" target="_blank">stsiconictest.sharedvisionai.org</a>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קוד המקור</div>
+        <a href="https://github.com/giladsher567/stsiconic-bi-assignment" target="_blank">github.com/giladsher567/stsiconic-bi-assignment</a>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">הדגמה</div>
+        <a href="#" onclick="return showPage('stsiconic-video', null)">צפייה בסרטון הדגמה ←</a>
+      </div>
+      <div class="creds-box">
+        <div class="creds-box-label">כניסה לצפייה</div>
+        <div class="creds-row">
+          <div class="cred-item"><span>משתמש</span>viewer</div>
+          <div class="cred-item"><span>סיסמה</span>viewer2026</div>
+        </div>
+      </div>
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>3 / 7</span>
       </div>
     </div>
 
     <!-- VEA -->
     <div class="page" id="page-vea">
-      <div class="page-eyebrow">פרויקט 01</div>
+      <div class="page-eyebrow">פרויקט 02</div>
       <hr class="rule">
       <div class="proj-header">
-        <div class="proj-num">01</div>
+        <div class="proj-num">02</div>
         <div>
           <div class="proj-category">עריכת וידאו · למידת מכונה · ארגונים</div>
           <div class="proj-name">VEA · עוזר עריכה חכם</div>
@@ -503,16 +553,16 @@ body {
       </div>
       <div class="page-footer">
         <span>תיק עבודות</span>
-        <span>3 / 5</span>
+        <span>4 / 7</span>
       </div>
     </div>
 
     <!-- VERTICROP -->
     <div class="page" id="page-verticrop">
-      <div class="page-eyebrow">פרויקט 02</div>
+      <div class="page-eyebrow">פרויקט 03</div>
       <hr class="rule">
       <div class="proj-header">
-        <div class="proj-num">02</div>
+        <div class="proj-num">03</div>
         <div>
           <div class="proj-category">עריכת וידאו · דסקטופ</div>
           <div class="proj-name">VertiCrop · המרת וידאו לאנכי</div>
@@ -533,16 +583,47 @@ body {
       </div>
       <div class="page-footer">
         <span>תיק עבודות</span>
-        <span>4 / 5</span>
+        <span>5 / 7</span>
+      </div>
+    </div>
+
+    <!-- ALL SIDES -->
+    <div class="page" id="page-allsides">
+      <div class="page-eyebrow">פרויקט 04</div>
+      <hr class="rule">
+      <div class="proj-header">
+        <div class="proj-num">04</div>
+        <div>
+          <div class="proj-category">חדשות · אוטומציה · עיבוד שפה</div>
+          <div class="proj-name">All Sides · השוואת סיקור<br>חדשותי</div>
+          <div class="proj-tagline">גרסה ישראלית לרעיון של Ground News האמריקאי</div>
+        </div>
+      </div>
+      <div class="proj-desc">
+        <p>אתר שמראה איך אותו אירוע מסוקר בכל צדי המפה. במקום לקרוא כתבה אחת ולקבל זווית אחת, רואים את אותה ידיעה כפי שדווחה במקורות שונים, זה לצד זה, עם הכותרות המקוריות שלהם.</p>
+        <p>ברקע רצות <strong>אוטומציות דרך GitHub Actions</strong> שכל חצי שעה שואבות כתבות ממגוון מקורות, מזהות אילו מהן מדברות על אותו אירוע ומאחדות אותן לסיפור אחד. חלוקת נקודות המבט של כל סיפור נגזרת אוטומטית ממי בחר לסקר אותו, ולא מתיוג ידני.</p>
+        <p>התוצאה היא נקודת מבט אובייקטיבית, מוצגת בצורה מסודרת וקריאה: מה כל צד בחר לספר, ומה כל צד בחר להשמיט.</p>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קישור</div>
+        <a href="https://all-sides-website.vercel.app/" target="_blank">all-sides-website.vercel.app</a>
+      </div>
+      <div class="link-box">
+        <div class="link-box-label">קוד המקור</div>
+        <a href="https://github.com/giladsher567/all-sides-website" target="_blank">github.com/giladsher567/all-sides-website</a>
+      </div>
+      <div class="page-footer">
+        <span>תיק עבודות</span>
+        <span>6 / 7</span>
       </div>
     </div>
 
     <!-- GADOT -->
     <div class="page" id="page-gadot">
-      <div class="page-eyebrow">פרויקט 03</div>
+      <div class="page-eyebrow">פרויקט 05</div>
       <hr class="rule">
       <div class="proj-header">
-        <div class="proj-num">03</div>
+        <div class="proj-num">05</div>
         <div>
           <div class="proj-category">מערכת CRM · אוטומציה עסקית · ניהול לקוחות</div>
           <div class="proj-name">מערכת ניהול לקוחות<br>לגדות כימיקלים</div>
@@ -556,7 +637,7 @@ body {
       </div>
       <div class="page-footer">
         <span>תיק עבודות</span>
-        <span>5 / 5</span>
+        <span>7 / 7</span>
       </div>
     </div>
 
@@ -565,7 +646,7 @@ body {
       <div class="page-eyebrow">הדגמה · VEA</div>
       <hr class="rule">
       <div style="margin-bottom: 20px;">
-        <a href="#" onclick="return showPage('vea', document.querySelector('.tab:nth-child(3)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VEA</a>
+        <a href="#" onclick="return showPage('vea', document.querySelector('.tab:nth-child(4)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VEA</a>
       </div>
       <video controls style="width:100%; border-radius:4px; border:1px solid var(--rule); max-height:420px;">
         <source src="vea_demo.mp4" type="video/mp4">
@@ -577,10 +658,22 @@ body {
       <div class="page-eyebrow">הדגמה · VertiCrop</div>
       <hr class="rule">
       <div style="margin-bottom: 20px;">
-        <a href="#" onclick="return showPage('verticrop', document.querySelector('.tab:nth-child(4)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VertiCrop</a>
+        <a href="#" onclick="return showPage('verticrop', document.querySelector('.tab:nth-child(5)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-VertiCrop</a>
       </div>
       <video controls style="width:100%; border-radius:4px; border:1px solid var(--rule); max-height:420px;">
         <source src="verticrop_demo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- STSICONIC VIDEO -->
+    <div class="page" id="page-stsiconic-video">
+      <div class="page-eyebrow">הדגמה · STSICONIC BI</div>
+      <hr class="rule">
+      <div style="margin-bottom: 20px;">
+        <a href="#" onclick="return showPage('stsiconic', document.querySelector('.tab:nth-child(3)'))" style="font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--ink-light); text-decoration:none;">→ חזרה ל-STSICONIC BI</a>
+      </div>
+      <video controls style="width:100%; border-radius:4px; border:1px solid var(--rule); max-height:420px;">
+        <source src="stsiconic_demo.mp4" type="video/mp4">
       </video>
     </div>
 
